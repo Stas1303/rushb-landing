@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Rush B — приложение для спонтанных офлайн-встреч. Открой карту, найди событие рядом, 15 минут чата — и встретились." />
+  <meta property="og:title" content="Rush B — жизнь происходит офлайн" />
+  <meta property="og:description" content="Найди событие рядом. 15 минут чата. Реальная встреча." />
+  <meta property="og:image" content="/og-image.png" />
+  <title>Rush B — жизнь происходит офлайн</title>
+  <script src="https://telegram.org/js/telegram-web-apps/7.2/telegram-web-apps.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0A0A0C;
+      --bg2: #111116;
+      --primary: #A855F7;
+      --primary-dark: #7C3AED;
+      --accent: #B6F543;
+      --text: #FFFFFF;
+      --text2: #888888;
+      --text3: #444444;
+      --border: #1E1E26;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 100px;
+    }
+
+    /* NAV */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px;
+      background: rgba(10,10,12,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--primary); }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse, rgba(168,85,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(168,85,247,0.4);
+      background: rgba(168,85,247,0.08);
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .hero-title .accent { color: var(--accent); }
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text2);
+      max-width: 340px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    /* MOCKUP */
+    .mockup-wrap {
+      position: relative;
+      margin: 0 auto 32px;
+      max-width: 240px;
+    }
+    .mockup-phone {
+      width: 100%;
+      border-radius: 32px;
+      border: 2px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(168,85,247,0.1);
+      background: var(--bg2);
+      aspect-ratio: 9/19;
+      overflow: hidden;
+    }
+    .mockup-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #111116 0%, #0A0A0C 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      padding: 32px 16px;
+    }
+    .mockup-map-preview {
+      width: 100%;
+      height: 160px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f1929 0%, #0A0A0C 100%);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .mockup-pin {
+      position: absolute;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .pin-purple { background: rgba(168,85,247,0.25); border: 2px solid var(--primary); top: 35%; left: 40%; }
+    .pin-green { background: rgba(182,245,67,0.2); border: 2px solid var(--accent); top: 55%; left: 65%; }
+    .pin-red { background: rgba(255,68,68,0.2); border: 2px solid #FF4444; top: 25%; left: 70%; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168,85,247,0.4); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(168,85,247,0); }
+    }
+    .mockup-label {
+      font-size: 11px;
+      color: var(--text2);
+      text-align: center;
+    }
+    .mockup-rush-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #8BC34A);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* COUNTER */
+    .counter-section {
+      text-align: center;
+      padding: 0 20px 32px;
+    }
+    .counter-num {
+      font-size: 48px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .counter-label {
+      font-size: 14px;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    /* STEPS */
+    .section {
+      padding: 32px 20px;
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      color: var(--text2);
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .step-num {
+      min-width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content { flex: 1; }
+    .step-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .step-text { font-size: 13px; color: var(--text2); line-height: 1.4; }
+
+    /* FEATURES */
+    .features-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feature-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .feature-icon { font-size: 28px; min-width: 36px; text-align: center; }
+    .feature-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .feature-text { font-size: 13px; color: var(--text2); line-height: 1.4; }
+
+    /* PRICING */
+    .pricing-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .plan-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+    .plan-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 30px rgba(168,85,247,0.12);
+      position: relative;
+    }
+    .plan-badge {
+      position: absolute;
+      top: -11px; left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 100px;
+    }
+    .plan-name { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .plan-price { font-size: 32px; font-weight: 900; }
+    .plan-price span { font-size: 15px; font-weight: 500; color: var(--text2); }
+    .plan-per { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
+    .plan-features { list-style: none; }
+    .plan-features li {
+      font-size: 13px;
+      color: var(--text2);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .plan-features li::before { content: '\2713'; color: var(--accent); font-weight: 700; }
+
+    /* CTA BOTTOM */
+    .cta-bottom {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 20px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      background: rgba(10,10,12,0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      z-index: 100;
+    }
+    .cta-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(168,85,247,0.4);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .cta-btn:active { transform: scale(0.97); opacity: 0.9; }
+    .cta-btn.done {
+      background: linear-gradient(135deg, var(--accent), #8BC34A);
+      color: #000;
+    }
+    .cta-sub {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text3);
+      margin-top: 8px;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 24px 20px 32px;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    /* TELEGRAM THEME ADAPTATION */
+    body.tg-theme {
+      background: var(--tg-theme-bg-color, var(--bg));
+    }
+  </style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <div class="nav-logo">Rush <span>B</span>.</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-label">Запуск в Москве</div>
+  <h1 class="hero-title">
+    Жизнь<br>происходит <span class="accent">офлайн</span>
+  </h1>
+  <p class="hero-subtitle">
+    Открой карту, найди событие рядом, 15 минут чата — и встретился(ась). Никаких бесконечных переписок.
+  </p>
+
+  <div class="mockup-wrap">
+    <div class="mockup-phone">
+      <div class="mockup-inner">
+        <div class="mockup-map-preview">
+          <div class="mockup-pin pin-purple">&#9749;</div>
+          <div class="mockup-pin pin-green">&#128694;</div>
+          <div class="mockup-pin pin-red">&#10024;</div>
+        </div>
+        <div class="mockup-label">5 событий рядом с тобой</div>
+        <div class="mockup-rush-btn">RUSH B</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-section">
+  <div class="counter-num" id="counter">---</div>
+  <div class="counter-label">уже в очереди</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <h2 class="section-title">Как это работает</h2>
+  <p class="section-subtitle">4 шага от скуки до встречи</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Открой карту</div>
+        <div class="step-text">Видишь события рядом — кофе, прогулка, бар. Или создай своё одним тапом.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Откликнись</div>
+        <div class="step-text">Нажми на событие. Создатель выбирает с кем поговорить.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">15 минут чата</div>
+        <div class="step-text">Таймер горит. Успей понять — хочешь ли встретиться.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Встреча!</div>
+        <div class="step-text">Оба нажали RUSH B — встреча подтверждена. Не понравилось — чат сгорает.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="padding-top: 0">
+  <h2 class="section-title">Почему Rush B</h2>
+  <p class="section-subtitle">Всё что надоело в других дейтингах — мы убрали</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">&#128506;</span>
+      <div>
+        <div class="feature-title">Только офлайн</div>
+        <div class="feature-text">Никаких свайпов в пустоту. Реальные люди, реальные места.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#9201;</span>
+      <div>
+        <div class="feature-title">Время давит</div>
+        <div class="feature-text">15 минут — и ты уже знаешь. Решение сейчас.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128293;</span>
+      <div>
+        <div class="feature-title">Вайб, не анкета</div>
+        <div class="feature-text">Coffee Run, Bar Hangout, Fresh Air Walk. Выбери настроение.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128101;</span>
+      <div>
+        <div class="feature-title">1 на 1 или группой</div>
+        <div class="feature-text">Вдвоём или компанией — оба формата в одном приложении.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128274;</span>
+      <div>
+        <div class="feature-title">Точка не видна</div>
+        <div class="feature-text">Зона ~300 м. Точное место только когда оба согласились.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <h2 class="section-title">Тарифы</h2>
+  <p class="section-subtitle">Начни бесплатно</p>
+  <div class="pricing-grid">
+    <div class="plan-card">
+      <div class="plan-name">Бесплатно</div>
+      <div class="plan-price">0 &#8381;</div>
+      <div class="plan-per">навсегда</div>
+      <ul class="plan-features">
+        <li>Карта с 18:00</li>
+        <li>1 активное событие</li>
+        <li>3 чата в день</li>
+        <li>Радиус 15 км</li>
+      </ul>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-badge">Premium</div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-price">999 &#8381;<span>/мес</span></div>
+      <div class="plan-per">или 399 &#8381;/нед</div>
+      <ul class="plan-features">
+        <li>Карта 24/7</li>
+        <li>3 активных события</li>
+        <li>Безлимит чатов</li>
+        <li>Радиус до 50 км</li>
+        <li>Буст события</li>
+        <li>Приоритет в откликах</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  Rush B. Потому что жизнь происходит офлайн.<br>
+  &copy; 2026 Rush B
+</div>
+
+<!-- FIXED CTA BUTTON -->
+<div class="cta-bottom">
+  <button class="cta-btn" id="ctaBtn" onclick="handleCta()">Буду первым</button>
+  <div class="cta-sub" id="ctaSub">Нажми — и ты в списке ожидания</div>
+</div>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  const isTg = !!(tg && tg.initData);
+
+  if (isTg) {
+    tg.ready();
+    tg.expand();
+    document.body.classList.add("tg-theme");
+  }
+
+  function handleCta() {
+    const btn = document.getElementById("ctaBtn");
+    const sub = document.getElementById("ctaSub");
+
+    if (isTg) {
+      tg.sendData(JSON.stringify({ action: "waitlist" }));
+      btn.textContent = "Ты в списке!";
+      btn.classList.add("done");
+      sub.textContent = "Напишем когда запустимся";
+    } else {
+      window.open("https://t.me/rushb_app_bot", "_blank");
+      btn.textContent = "Открой бота в Telegram";
+      btn.classList.add("done");
+      sub.textContent = "Нажми Start чтобы попасть в waitlist";
+    }
+  }
+
+  // Animated counter
+  function animateCounter(target) {
+    const el = document.getElementById("counter");
+    let current = 0;
+    const step = Math.max(1, Math.floor(target / 30));
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(interval);
+      }
+      el.textContent = current;
+    }, 30);
+  }
+
+  // Show a starting number (will be dynamic later)
+  animateCounter(47);
+</script>
+
+</body>
+</html>
