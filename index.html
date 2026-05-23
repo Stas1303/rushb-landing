@@ -36,7 +36,6 @@
       padding-bottom: 100px;
     }
 
-    /* NAV */
     .nav-bar {
       position: sticky;
       top: 0;
@@ -49,14 +48,9 @@
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-logo {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
+    .nav-logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
     .nav-logo span { color: var(--primary); }
 
-    /* HERO */
     .hero {
       display: flex;
       flex-direction: column;
@@ -103,12 +97,7 @@
       margin-bottom: 28px;
     }
 
-    /* MOCKUP */
-    .mockup-wrap {
-      position: relative;
-      margin: 0 auto 32px;
-      max-width: 240px;
-    }
+    .mockup-wrap { position: relative; margin: 0 auto 32px; max-width: 240px; }
     .mockup-phone {
       width: 100%;
       border-radius: 32px;
@@ -119,34 +108,20 @@
       overflow: hidden;
     }
     .mockup-inner {
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       background: linear-gradient(180deg, #111116 0%, #0A0A0C 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 10px;
-      padding: 32px 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 10px; padding: 32px 16px;
     }
     .mockup-map-preview {
-      width: 100%;
-      height: 160px;
-      border-radius: 16px;
+      width: 100%; height: 160px; border-radius: 16px;
       background: linear-gradient(135deg, #0f1929 0%, #0A0A0C 100%);
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
+      position: relative; overflow: hidden; border: 1px solid var(--border);
     }
     .mockup-pin {
-      position: absolute;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      animation: pulse 2s ease-in-out infinite;
+      position: absolute; width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; animation: pulse 2s ease-in-out infinite;
     }
     .pin-purple { background: rgba(168,85,247,0.25); border: 2px solid var(--primary); top: 35%; left: 40%; }
     .pin-green { background: rgba(182,245,67,0.2); border: 2px solid var(--accent); top: 55%; left: 65%; }
@@ -155,133 +130,93 @@
       0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168,85,247,0.4); }
       50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(168,85,247,0); }
     }
-    .mockup-label {
-      font-size: 11px;
-      color: var(--text2);
-      text-align: center;
-    }
+    .mockup-label { font-size: 11px; color: var(--text2); text-align: center; }
     .mockup-rush-btn {
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
+      width: 100%; padding: 10px; border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), #8BC34A);
-      color: #000;
-      font-weight: 800;
-      font-size: 14px;
-      text-align: center;
+      color: #000; font-weight: 800; font-size: 14px; text-align: center;
     }
 
-    /* COUNTER */
-    .counter-section {
-      text-align: center;
-      padding: 0 20px 32px;
-    }
+    .counter-section { text-align: center; padding: 0 20px 32px; }
     .counter-num {
-      font-size: 48px;
-      font-weight: 900;
+      font-size: 48px; font-weight: 900;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .counter-label {
-      font-size: 14px;
-      color: var(--text2);
-      margin-top: 4px;
-    }
+    .counter-label { font-size: 14px; color: var(--text2); margin-top: 4px; }
 
-    /* STEPS */
-    .section {
-      padding: 32px 20px;
-    }
-    .section-title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    .section-subtitle {
-      color: var(--text2);
-      text-align: center;
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .section { padding: 32px 20px; }
+    .section-title { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; text-align: center; margin-bottom: 8px; }
+    .section-subtitle { color: var(--text2); text-align: center; font-size: 14px; margin-bottom: 24px; }
+
+    .steps { display: flex; flex-direction: column; gap: 16px; }
     .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      display: flex; align-items: flex-start; gap: 14px; padding: 16px;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
     }
     .step-num {
-      min-width: 36px; height: 36px;
-      border-radius: 50%;
+      min-width: 36px; height: 36px; border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: #fff; font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
     }
     .step-content { flex: 1; }
     .step-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .step-text { font-size: 13px; color: var(--text2); line-height: 1.4; }
 
-    /* FEATURES */
-    .features-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .features-grid { display: flex; flex-direction: column; gap: 12px; }
     .feature-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      display: flex; align-items: center; gap: 14px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
     }
     .feature-icon { font-size: 28px; min-width: 36px; text-align: center; }
     .feature-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
     .feature-text { font-size: 13px; color: var(--text2); line-height: 1.4; }
 
-    /* PRICING */
-    .pricing-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    /* PRICING — selectable */
+    .pricing-grid { display: flex; flex-direction: column; gap: 14px; }
     .plan-card {
       background: var(--bg2);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
       padding: 24px 20px;
-    }
-    .plan-card.featured {
-      border-color: var(--primary);
-      box-shadow: 0 0 30px rgba(168,85,247,0.12);
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
       position: relative;
+    }
+    .plan-card:active { transform: scale(0.98); }
+    .plan-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(182,245,67,0.15);
+    }
+    .plan-card.featured { position: relative; }
+    .plan-card.featured.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(182,245,67,0.15);
     }
     .plan-badge {
       position: absolute;
       top: -11px; left: 50%;
       transform: translateX(-50%);
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 100px;
+      color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 14px; border-radius: 100px;
+    }
+    .plan-check {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: transparent;
+      transition: all 0.2s;
+    }
+    .plan-card.selected .plan-check {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #000;
     }
     .plan-name { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
     .plan-price { font-size: 32px; font-weight: 900; }
@@ -289,18 +224,13 @@
     .plan-per { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
     .plan-features { list-style: none; }
     .plan-features li {
-      font-size: 13px;
-      color: var(--text2);
-      padding: 6px 0;
+      font-size: 13px; color: var(--text2); padding: 6px 0;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: flex; align-items: center; gap: 8px;
     }
     .plan-features li:last-child { border-bottom: none; }
     .plan-features li::before { content: '\2713'; color: var(--accent); font-weight: 700; }
 
-    /* CTA BOTTOM */
     .cta-bottom {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -312,16 +242,10 @@
       z-index: 100;
     }
     .cta-btn {
-      width: 100%;
-      padding: 16px;
-      border-radius: 14px;
+      width: 100%; padding: 16px; border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      text-align: center;
-      border: none;
-      cursor: pointer;
+      color: #fff; font-weight: 800; font-size: 16px; text-align: center;
+      border: none; cursor: pointer;
       box-shadow: 0 4px 24px rgba(168,85,247,0.4);
       transition: opacity 0.15s, transform 0.1s;
     }
@@ -330,25 +254,11 @@
       background: linear-gradient(135deg, var(--accent), #8BC34A);
       color: #000;
     }
-    .cta-sub {
-      text-align: center;
-      font-size: 12px;
-      color: var(--text3);
-      margin-top: 8px;
-    }
+    .cta-sub { text-align: center; font-size: 12px; color: var(--text3); margin-top: 8px; }
 
-    /* FOOTER */
-    .footer {
-      text-align: center;
-      padding: 24px 20px 32px;
-      font-size: 12px;
-      color: var(--text3);
-    }
+    .footer { text-align: center; padding: 24px 20px 32px; font-size: 12px; color: var(--text3); }
 
-    /* TELEGRAM THEME ADAPTATION */
-    body.tg-theme {
-      background: var(--tg-theme-bg-color, var(--bg));
-    }
+    body.tg-theme { background: var(--tg-theme-bg-color, var(--bg)); }
   </style>
 </head>
 <body>
@@ -357,7 +267,6 @@
   <div class="nav-logo">Rush <span>B</span>.</div>
 </div>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-label">Запуск в Москве</div>
@@ -367,7 +276,6 @@
   <p class="hero-subtitle">
     Открой карту, найди событие рядом, 15 минут чата — и встретился(ась). Никаких бесконечных переписок.
   </p>
-
   <div class="mockup-wrap">
     <div class="mockup-phone">
       <div class="mockup-inner">
@@ -383,13 +291,11 @@
   </div>
 </section>
 
-<!-- COUNTER -->
 <section class="counter-section">
   <div class="counter-num" id="counter">---</div>
   <div class="counter-label">уже в очереди</div>
 </section>
 
-<!-- HOW IT WORKS -->
 <section class="section">
   <h2 class="section-title">Как это работает</h2>
   <p class="section-subtitle">4 шага от скуки до встречи</p>
@@ -425,7 +331,6 @@
   </div>
 </section>
 
-<!-- FEATURES -->
 <section class="section" style="padding-top: 0">
   <h2 class="section-title">Почему Rush B</h2>
   <p class="section-subtitle">Всё что надоело в других дейтингах — мы убрали</p>
@@ -468,12 +373,13 @@
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section">
-  <h2 class="section-title">Тарифы</h2>
-  <p class="section-subtitle">Начни бесплатно</p>
+<!-- PRICING — selectable -->
+<section class="section" id="pricing">
+  <h2 class="section-title">Выбери тариф</h2>
+  <p class="section-subtitle">Нажми на карточку — выбор сохранится</p>
   <div class="pricing-grid">
-    <div class="plan-card">
+    <div class="plan-card selected" data-plan="free" onclick="selectPlan('free')">
+      <div class="plan-check">&#10003;</div>
       <div class="plan-name">Бесплатно</div>
       <div class="plan-price">0 &#8381;</div>
       <div class="plan-per">навсегда</div>
@@ -484,8 +390,9 @@
         <li>Радиус 15 км</li>
       </ul>
     </div>
-    <div class="plan-card featured">
+    <div class="plan-card featured" data-plan="premium" onclick="selectPlan('premium')">
       <div class="plan-badge">Premium</div>
+      <div class="plan-check">&#10003;</div>
       <div class="plan-name">Premium</div>
       <div class="plan-price">999 &#8381;<span>/мес</span></div>
       <div class="plan-per">или 399 &#8381;/нед</div>
@@ -506,7 +413,6 @@
   &copy; 2026 Rush B
 </div>
 
-<!-- FIXED CTA BUTTON -->
 <div class="cta-bottom">
   <button class="cta-btn" id="ctaBtn" onclick="handleCta()">Буду первым</button>
   <div class="cta-sub" id="ctaSub">Нажми — и ты в списке ожидания</div>
@@ -515,6 +421,7 @@
 <script>
   const tg = window.Telegram?.WebApp;
   const isTg = !!(tg && tg.initData);
+  let selectedPlan = "free";
 
   if (isTg) {
     tg.ready();
@@ -522,15 +429,32 @@
     document.body.classList.add("tg-theme");
   }
 
+  // --- Plan selection ---
+  function selectPlan(plan) {
+    selectedPlan = plan;
+    document.querySelectorAll(".plan-card").forEach(card => {
+      card.classList.toggle("selected", card.dataset.plan === plan);
+    });
+    const btn = document.getElementById("ctaBtn");
+    if (!btn.classList.contains("done")) {
+      btn.textContent = plan === "premium"
+        ? "Хочу Premium — записаться"
+        : "Буду первым — бесплатно";
+    }
+  }
+
+  // --- CTA ---
   function handleCta() {
     const btn = document.getElementById("ctaBtn");
     const sub = document.getElementById("ctaSub");
 
     if (isTg) {
-      tg.sendData(JSON.stringify({ action: "waitlist" }));
+      tg.sendData(JSON.stringify({ action: "waitlist", plan: selectedPlan }));
       btn.textContent = "Ты в списке!";
       btn.classList.add("done");
-      sub.textContent = "Напишем когда запустимся";
+      sub.textContent = selectedPlan === "premium"
+        ? "Premium активируется при запуске"
+        : "Напишем когда запустимся";
     } else {
       window.open("https://t.me/rushb_app_bot", "_blank");
       btn.textContent = "Открой бота в Telegram";
@@ -539,23 +463,44 @@
     }
   }
 
-  // Animated counter
+  // --- Animated counter ---
   function animateCounter(target) {
     const el = document.getElementById("counter");
+    if (target === 0) { el.textContent = "0"; return; }
     let current = 0;
     const step = Math.max(1, Math.floor(target / 30));
     const interval = setInterval(() => {
       current += step;
-      if (current >= target) {
-        current = target;
-        clearInterval(interval);
-      }
+      if (current >= target) { current = target; clearInterval(interval); }
       el.textContent = current;
     }, 30);
   }
 
-  // Show a starting number (will be dynamic later)
-  animateCounter(47);
+  // --- Fetch real counter ---
+  async function loadCounter() {
+    const apiBase = window.location.origin;
+    try {
+      const res = await fetch(apiBase + "/api/stats", { signal: AbortSignal.timeout(3000) });
+      if (res.ok) {
+        const data = await res.json();
+        animateCounter(data.total || 0);
+        return;
+      }
+    } catch {}
+    // Fallback: try the bot's API server (when hosted on GitHub Pages)
+    try {
+      const res = await fetch("https://rushb.app/api/stats", { signal: AbortSignal.timeout(3000) });
+      if (res.ok) {
+        const data = await res.json();
+        animateCounter(data.total || 0);
+        return;
+      }
+    } catch {}
+    // Final fallback
+    animateCounter(1);
+  }
+
+  loadCounter();
 </script>
 
 </body>
